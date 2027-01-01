@@ -27,6 +27,6 @@ Las fuentes del kit se copian desde paquetes @fontsource versionados al build y 
 
 ## Despliegue
 
-Después del merge: Actions > **Desplegar Conexiones** > **Run workflow** en `main`. El workflow instala pnpm, ejecuta `check` y `prepare`, y despliega Worker y assets en un solo comando. No hay auto-deploy por merge. La credencial `CLOUDFLARE_API_TOKEN` queda en GitHub Actions > Repository secrets, nunca en el repo. La configuración incluye `lucasramos.uy/conexiones` y `lucasramos.uy/conexiones/*`, más específicas que la ruta del proxy general; no modifica el código de `normativa` ni otras rutas. También hay `workers.dev` para diagnóstico.
+Después del merge: Actions > **Desplegar Conexiones** > **Run workflow** en `main`. El workflow instala pnpm, ejecuta `check` y `prepare`, y despliega Worker y assets en un solo comando. El workflow también se ejecuta automáticamente al integrar cambios en `main`. La credencial `CLOUDFLARE_API_TOKEN` queda en GitHub Actions > Repository secrets, nunca en el repo. La configuración incluye `lucasramos.uy/conexiones` y `lucasramos.uy/conexiones/*`, más específicas que la ruta del proxy general; no modifica el código de `normativa` ni otras rutas. Las URLs alternativas `workers.dev` y de preview están deshabilitadas explícitamente en `wrangler.toml` para conservar las protecciones del dominio. Para diagnóstico, usar `pnpm dev` localmente.
 
 Reglas visuales: https://github.com/lucasramosuy/brand/blob/main/BRAND.md
